@@ -3,6 +3,7 @@ from .network import (
     PreGeometricNetwork,
     PreGeometricLattice2D,
     SeedUniverseSimulation,
+    EmergentSpace3D,
 )
 
 
@@ -48,3 +49,14 @@ def evaluate_seed_cycle(max_nodes: int = 27, steps: int = 150) -> dict:
         "max_conservation_deviation": float(max_dev),
     }
 
+
+def evaluate_emergent_3d(num_nodes: int = 36, steps: int = 120) -> dict:
+    """Verify coordinate-free 3D spatial unfolding from a single Node-0 scar."""
+    sim = EmergentSpace3D(num_nodes=num_nodes)
+    res = sim.run_symmetry_break(steps=steps)
+    return {
+        "num_nodes": num_nodes,
+        "spread_before_scar": res["spread_before"],
+        "spread_after_scar": res["spread_after"],
+        "max_conservation_error": res["max_conservation_error"],
+    }
