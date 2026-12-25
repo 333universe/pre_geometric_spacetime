@@ -173,3 +173,64 @@ class SeedUniverseSimulation:
             self.history_phi_capacity.append(len(self.nodes) * phi_scale)
             self.history_clarke_radius.append(mean_radius)
             self.history_ejects.append(new_ejects)
+
+
+class EmergentSpace3D:
+    """Coordinate-free 3+1 network demonstrating 3D space emerging from symmetry breaking."""
+
+    def __init__(self, num_nodes: int = 36):
+        self.num_nodes = num_nodes
+        self.nodes = [PreGeometricNode(i) for i in range(num_nodes)]
+        self.links = {
+            i: [
+                (i - 2) % num_nodes,
+                (i - 1) % num_nodes,
+                (i + 1) % num_nodes,
+                (i + 2) % num_nodes,
+            ]
+            for i in range(num_nodes)
+        }
+
+    @staticmethod
+    def clarke_3d(node: PreGeometricNode) -> np.ndarray:
+        """Full 3D orthogonal Clarke projection (alpha, beta, zero-sequence gamma_0)."""
+        baseline = (1.0 - node.delta) / 3.0
+        s = node.coords.real * (node.weights / baseline)
+        alpha = s[0]
+        beta = (s[1] - s[2]) / np.sqrt(3.0)
+        gamma_0 = (s[0] + s[1] + s[2]) / np.sqrt(3.0)
+        return np.array([alpha, beta, gamma_0], dtype=np.float64)
+
+    def run_symmetry_break(self, steps: int = 120) -> dict:
+        """Evolve symmetric point state, inject Node-0 scar, and measure 3D unfolding."""
+        for _ in range(steps // 2):
+            positions = [self.clarke_3d(n) for n in self.nodes]
+            for i, n in enumerate(self.nodes):
+                peer_signal = float(np.mean([positions[p][0] for p in self.links[i]]))
+                n.step(external_input=0.35 * peer_signal)
+
+        pos_before = np.array([self.clarke_3d(n) for n in self.nodes])
+        spread_before = float(np.mean(np.std(pos_before, axis=0)))
+
+        for _ in range(15):
+            self.nodes[0].apply_scar(step=steps // 2, paradox_mag=2.0)
+
+        for _ in range(steps // 2, steps):
+            positions = [self.clarke_3d(n) for n in self.nodes]
+            for i, n in enumerate(self.nodes):
+                peer_signal = float(np.mean([positions[p][0] for p in self.links[i]]))
+                n.step(external_input=0.35 * peer_signal)
+
+        pos_after = np.array([self.clarke_3d(n) for n in self.nodes])
+        spread_after = float(np.mean(np.std(pos_after, axis=0)))
+        max_err = max(
+            abs((float(np.sum(n.weights)) + n.delta) - 1.0) for n in self.nodes
+        )
+
+        return {
+            "pos_before": pos_before,
+            "pos_after": pos_after,
+            "spread_before": round(spread_before, 6),
+            "spread_after": round(spread_after, 6),
+            "max_conservation_error": float(max_err),
+        }
