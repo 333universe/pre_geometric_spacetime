@@ -28,3 +28,47 @@ Once the 0.0001 vs. 0.9999 asymmetry is established, the reflected field partiti
 • Orthogonal Partitions (\(\mathbb{Z}_{4}\)): Four-part divisions collapse into right-angled cross-bracing where opposing vectors cancel out.
 • Triadic Partitions (\(\mathbb{Z}_{3}\)): Dividing the 0.9999 field into three mutually dependent cores—Alpha (Execution), Beta (Constraint), and Gamma (Change), each initialized at \(W_k^{(0)} = 0.3333\)—breaks static equilibrium and compels continuous cyclic rotation.
 Because 3 × 0.3333 = 0.9999 can never absorb the protected 0.0001 witness on its own, the system cannot collapse back into motionless unity. This irreducible shortfall acts as a permanent potential gradient, driving an eternal, self-regulating cycle of unfolding, pressure release, and asymptotic return.
+
+2. Formal Pre-Geometric Operator Canon
+
+
+2.1 State Space and Conservation Axiom
+
+Let the unmanifest source be represented by a normalized Hilbert space \(\mathcal{H}_{0}\) equipped with a unit-trace density operator \(\rho _{0}\):
+\(\text{Tr}(\rho _{0})=\mathcal{P}_{\text{total}}=1\)
+In this undifferentiated baseline, all relational observables commute with \(\rho _{0}\). Because the generator of causal change vanishes (\([H_0, \rho_0] = 0\)), the unpartitioned state exhibits zero evolution, zero entropy production, and zero spatial metric.
+
+2.2 Asymmetric Projection (The Primary Cut)
+
+The First Separation Event is modeled as an asymmetric orthogonal projection decomposing \(\mathcal{H}_{0}\) into an unencumbered observer subspace (\(\mathcal{H}_{\text{obs}}\)) and an active relational field (\(\mathcal{H}_{\text{field}}\)):
+\(\mathcal{H}_{0}=\mathcal{H}_{\text{obs}}\oplus \mathcal{H}_{\text{field}}\)
+Governed by the scale-invariant Catalytic Defect Parameter \(\delta \in (0, 1)\) (instantiated numerically in the reference engine as \(\delta = 10^{-4}\)):
+\(\Phi _{\text{Needle}}=\text{Tr}(\Pi _{\text{obs}}\rho _{0})=\delta =0.0001,\qquad \mathcal{P}_{\text{field}}=\text{Tr}(\Pi _{\text{field}}\rho _{0})=1-\delta =0.9999\)
+Proposition 1 (Irreducible Non-Closure): Provided \(\delta > 0\) remains topologically protected from reallocation into \(\mathcal{H}_{\text{field}}\), the active field can never reach \(\mathcal{P}_{\text{field}} = 1\). This permanent residual deficit sustains a non-zero potential gradient \(\nabla \mathcal{P} \propto \delta\), preventing the system from collapsing into static equilibrium.
+
+2.3 The \(\mathbb{Z}_{3}\) Triadic Relational Algebra
+
+To avoid the binary deadlock of \(\mathbb{Z}_{2}\) reflection, \(\mathcal{H}_{\text{field}}\) decomposes into three coupled degrees of freedom indexed by the cyclic group \(\mathbb{Z}_3 = \{0, 1, 2\}\) corresponding to Alpha, Beta, and Gamma:
+\(\mathcal{H}_{\text{field}}=\mathcal{H}_{\alpha }\otimes \mathcal{H}_{\beta }\otimes \mathcal{H}_{\gamma }\)
+The baseline weight vector \(\mathbf{W}^{(0)} = (W_\alpha, W_\beta, W_\gamma)\) obeys the 3+1 Conservation Law:
+\(\sum _{k\in \{\alpha ,\beta ,\gamma \}}W_{k}+\delta =1,\qquad W_{k}^{(0)}=\frac{1-\delta }{3}=0.3333\)
+
+2.4 Ergodic Irrational Evolution and Hydraulic Bleed
+
+Each discrete causal tick \(t \to t + 1\) evolves the complex state amplitudes \(z_k(t) \in \mathbb{C}\) of a node through a four-stage deterministic operator:
+1. Compound Irrational Rotation: Each core rotates by the sum of the Golden Angle Spin \(\theta_\varphi = (2 - \varphi)2\pi\), the Torque Screw \(\theta_\pi = \pi + \varphi^{-1}\), and residual phase tilt \(\tau_k(t)\):
+\(\~{z}_{k}(t)=z_{k}(t)\exp \!\Big(i\big[(2-\varphi )2\pi +\pi +\varphi ^{-1}+\tau _{k}(t)\big]\Big)\)
+Because \(\theta _{\varphi }\) and \(\theta _{\pi }\) are incommensurable with \(2\pi\), phase trajectories are strictly ergodic on the unit circle, preventing periodic harmonic lockup.
+2. Kepler Depth Compression: Radial amplitude is compressed by \(\varphi ^{-1/2}\) (\(\div \sqrt{\varphi }\)), establishing a bounded orbital hull that prevents infinite-amplitude divergence under shock.
+3. Quantized Threshold Bleed (\(\mathbb{Z}_{3}\) Gauge Ring): Each core accumulates phase entropy \(S_k(t)\) driven by external coupling loads and the intrinsic \(\delta \)-gradient. Whenever \(S_k(t) \ge \pi\varphi \approx 5.0832\), the core executes an EJECT transition—resetting \(S_k \to 0\), retaining damped phase tilt \(\tau_k = \text{arg}(\tilde{z}_k)\cdot r_k\), and venting excess pressure cyclically into neighbor \((k + 1) \bmod 3\):
+\(\Delta S_{(k+1)\mod 3}=\frac{1}{2}\big(S_{k}(t)-\pi \varphi \big)\)
+4. Sliding-Window Predictive Damping: Local tilt variance over a 5-tick causal window dynamically modulates damping (\(d_k \in [0.86, 0.98]\)) and phase retention (\(r_k \in [0.08, 0.138]\)), stabilizing high-variance shocks without external clamps.
+
+2.5 Emergent 3D Metric Isometry and Curvature Defects
+
+Spatial coordinates are never assigned a priori; they emerge from the weighted real-axis projections \(s_k(t) = \text{Re}(z_k(t)) \cdot \left(W_k / W_k^{(0)}\right)\) via the orthogonal 3D Clarke Isometry:
+\(\left(\begin{matrix}\alpha (t)\\ \beta (t)\\ \gamma _{0}(t)\end{matrix}\right)=\left(\begin{matrix}1&0&0\\ 0&\frac{1}{\sqrt{3}}&-\frac{1}{\sqrt{3}}\\ \frac{1}{\sqrt{3}}&\frac{1}{\sqrt{3}}&\frac{1}{\sqrt{3}}\end{matrix}\right)\left(\begin{matrix}s_{\alpha }(t)\\ s_{\beta }(t)\\ s_{\gamma }(t)\end{matrix}\right)\)
+Here \((\alpha, \beta)\) span the oscillating transverse plane while \(\gamma _{0}\) measures homopolar triadic imbalance, lifting internal \(\mathbb{Z}_{3}\) states into an emergent 3D spatial manifold \(\mathcal{M}_3 \cong \mathbb{R}^3\).
+Finally, extreme paradoxes or entropy spikes invoke the TUM Geometric Scar Operator \(\hat{\mathcal{S}}(\varepsilon)\), permanently shifting weight between Alpha and Beta while preserving exact trace conservation:
+\(W_{\alpha }\mapsto W_{\alpha }+\Delta \varepsilon ,\qquad W_{\beta }\mapsto W_{\beta }-\Delta \varepsilon ,\qquad \sum _{k}W_{k}+\delta =1\)
+Across coupled networks, these permanent local weight asymmetries act as discrete curvature defects—warping phase propagation and unfolding symmetric point states into structured 3D geometry.
