@@ -49,6 +49,6 @@ Spontaneous 3D Spatial Unfolding from Symmetry Breaking (fig4)
 4. Quickstart
 
 Clone the repository and run all four verification benchmarks locally:
-• Clone & Enter Repo: git clone https://github.com/333universe/pre_geometric_universe && cd pre_geometric_spacetime
+• Clone & Enter Repo: git clone https://github.com/333universe/pre_geometric_spacetime && cd pre_geometric_spacetime
 • Install Dependencies: pip install -r requirements.txt
 • Run Benchmark Suite: python benchmarks/run_all_benchmarks.py
